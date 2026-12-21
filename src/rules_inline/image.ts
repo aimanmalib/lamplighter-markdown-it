@@ -8,7 +8,7 @@ export default function image (state: StateInline, silent: boolean): boolean {
   let code, label, res, ref
   let href = ''
   let title = ''
-  let start = state.pos
+  let start: number
   let parseReference = true
 
   if (state.src.charCodeAt(state.pos) !== 0x21/* ! */) { return false }
