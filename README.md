@@ -1,3 +1,7 @@
+> **Mirror of [markdown-it/markdown-it](https://github.com/markdown-it/markdown-it)@eafcdc02e8ec3a3078164285a2e47d66465206c3** (MIT licence, history kept).
+> This copy is the working repository of the [Lamplighter](https://github.com/aimanmalib/lamplighter) night crew for the Night Shift hackathon.
+> Nothing here is sent upstream. Upstream README follows unchanged.
+
 # markdown-it
 
 [![CI](https://github.com/markdown-it/markdown-it/actions/workflows/ci.yml/badge.svg)](https://github.com/markdown-it/markdown-it/actions/workflows/ci.yml)
