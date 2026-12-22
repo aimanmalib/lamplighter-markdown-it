@@ -84,7 +84,7 @@ export default function image (state: StateInline, silent: boolean): boolean {
     //
     // Link reference
     //
-    if (typeof state.env.references === 'undefined') { return false }
+    if (state.env.references === undefined) { return false }
 
     if (pos < max && state.src.charCodeAt(pos) === 0x5B/* [ */) {
       // Scan up to 999 Unicode code points plus the closing bracket.
