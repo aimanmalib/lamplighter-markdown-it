@@ -48,8 +48,8 @@ class ParserBlock {
   State = StateBlock
 
   constructor () {
-    for (let i = 0; i < _rules.length; i++) {
-      this.ruler.push(_rules[i][0], _rules[i][1], { alt: (_rules[i][2] || []).slice() })
+    for (const [name, fn, alt] of _rules) {
+      this.ruler.push(name, fn, { alt: (alt || []).slice() })
     }
   }
 
