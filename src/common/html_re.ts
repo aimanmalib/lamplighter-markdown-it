@@ -13,7 +13,7 @@ const ws = '[ \\t\\n\\r]'
 
 const attribute = `(?:${ws}+${attr_name}(?:${ws}*=${ws}*${attr_value})?)`
 
-const open_tag = `<[A-Za-z][A-Za-z0-9\\-]*${attribute}*${ws}*\\/?>`
+const open_tag = String.raw`<[A-Za-z][A-Za-z0-9\-]*${attribute}*${ws}*\/?>`
 
 const close_tag = `<\\/[A-Za-z][A-Za-z0-9\\-]*${ws}*>`
 const comment = '<!---?>|<!--(?:[^-]|-[^-]|--[^>])*-->'
