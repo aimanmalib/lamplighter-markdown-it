@@ -94,7 +94,7 @@ class ParserInline {
     const maxNesting = state.md.options.maxNesting
     const cache = state.cache
 
-    if (typeof cache[pos] !== 'undefined') {
+    if (cache[pos] !== undefined) {
       state.pos = cache[pos]
       return
     }
