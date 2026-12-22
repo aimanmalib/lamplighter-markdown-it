@@ -10,7 +10,7 @@ export default function normalize (state: StateCore): void {
   let str = state.src
 
   // Normalize newlines
-  if (str.indexOf('\r') >= 0) str = str.replace(UNNORMALIZED_NEWLINE_RE, '\n')
+  if (str.includes('\r')) str = str.replace(UNNORMALIZED_NEWLINE_RE, '\n')
 
   // Replace NULL characters
   if (str.indexOf('\0') >= 0) str = str.replace(NULL_RE, '\uFFFD')
