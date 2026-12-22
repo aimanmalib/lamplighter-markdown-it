@@ -17,7 +17,7 @@ const open_tag = String.raw`<[A-Za-z][A-Za-z0-9\-]*${attribute}*${ws}*\/?>`
 
 const close_tag = String.raw`<\/[A-Za-z][A-Za-z0-9\-]*${ws}*>`
 const comment = '<!---?>|<!--(?:[^-]|-[^-]|--[^>])*-->'
-const processing = '<[?][\\s\\S]*?[?]>'
+const processing = String.raw`<[?][\s\S]*?[?]>`
 const declaration = '<![A-Za-z][^>]*>'
 const cdata = '<!\\[CDATA\\[[\\s\\S]*?\\]\\]>'
 
