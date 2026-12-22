@@ -19,7 +19,7 @@ const close_tag = String.raw`<\/[A-Za-z][A-Za-z0-9\-]*${ws}*>`
 const comment = '<!---?>|<!--(?:[^-]|-[^-]|--[^>])*-->'
 const processing = String.raw`<[?][\s\S]*?[?]>`
 const declaration = '<![A-Za-z][^>]*>'
-const cdata = '<!\\[CDATA\\[[\\s\\S]*?\\]\\]>'
+const cdata = String.raw`<!\[CDATA\[[\s\S]*?\]\]>`
 
 /** @deprecated Will be removed in future versions. */
 const HTML_TAG_RE = new RegExp(
