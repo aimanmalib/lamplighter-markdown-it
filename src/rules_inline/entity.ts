@@ -32,7 +32,7 @@ export default function entity (state: StateInline, silent: boolean): boolean {
       return true
     }
   } else {
-    const match = state.src.slice(pos).match(NAMED_RE)
+    const match = NAMED_RE.exec(state.src.slice(pos))
     if (match) {
       const decoded = decodeHTMLStrict(match[0])
       if (decoded !== match[0]) {
