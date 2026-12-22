@@ -77,8 +77,8 @@ class ParserBlock {
         const terminatorRules = this.ruler.getRules('paragraph')
         const oldParentType = state.parentType
         state.parentType = 'paragraph'
-        for (let i = 0; i < terminatorRules.length; i++) {
-          if (terminatorRules[i](state, line, endLine, true)) {
+        for (const rule of terminatorRules) {
+          if (rule(state, line, endLine, true)) {
             state.afterReference = false
             break
           }
