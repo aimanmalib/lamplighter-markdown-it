@@ -319,7 +319,7 @@ class MarkdownIt {
 
     result = result.concat(this.inline.ruler2.enable(list, true))
 
-    const missed = list.filter((name) => result.indexOf(name) < 0)
+    const missed = list.filter((name) => !result.includes(name))
 
     if (missed.length && !ignoreInvalid) {
       throw new Error(`MarkdownIt. Failed to enable unknown rule(s): ${missed}`)
