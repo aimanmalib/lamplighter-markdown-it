@@ -62,7 +62,7 @@ default_rules.fence = function (
     highlighted = escapeHtml(token.content)
   }
 
-  if (highlighted.indexOf('<pre') === 0) {
+  if (highlighted.startsWith('<pre')) {
     return highlighted + '\n'
   }
 
@@ -245,13 +245,9 @@ class Renderer {
         if (next < tokens.length) {
           const nextToken = tokens[next]
 
-          if (nextToken.type === 'inline' || nextToken.hidden) {
           // Block-level tag containing an inline tag.
-          //
-            needLf = false
-          } else if (nextToken.nesting === -1 && nextToken.tag === token.tag) {
           // Opening tag + closing tag of the same type. E.g. `<li></li>`.
-          //
+          if (nextToken.type === 'inline' || nextToken.hidden || (nextToken.nesting === -1 && nextToken.tag === token.tag)) {
             needLf = false
           }
         }
@@ -273,7 +269,7 @@ class Renderer {
     for (let i = 0, len = tokens.length; i < len; i++) {
       const type = tokens[i].type
 
-      if (typeof rules[type] !== 'undefined') {
+      if (rules[type] !== undefined) {
         result += rules[type](tokens, i, options, env, this)
       } else {
         result += this.renderToken(tokens, i, options)
@@ -330,7 +326,7 @@ class Renderer {
 
       if (type === 'inline') {
         result += this.renderInline(tokens[i].children!, options, env)
-      } else if (typeof rules[type] !== 'undefined') {
+      } else if (rules[type] !== undefined) {
         result += rules[type](tokens, i, options, env, this)
       } else {
         result += this.renderToken(tokens, i, options)

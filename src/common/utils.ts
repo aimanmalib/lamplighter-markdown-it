@@ -78,7 +78,7 @@ const UNESCAPE_MD_RE = /\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g
 const ENTITY_RE = /&([a-z#][a-z0-9]{1,31});/gi
 const UNESCAPE_ALL_RE = new RegExp(`${UNESCAPE_MD_RE.source}|${ENTITY_RE.source}`, 'gi')
 
-const DIGITAL_ENTITY_TEST_RE = /^#((?:x[a-f0-9]{1,8}|[0-9]{1,8}))$/i
+const DIGITAL_ENTITY_TEST_RE = /^#((?:x[a-f0-9]{1,8}|\d{1,8}))$/i
 
 function replaceEntityPattern (match: string, name: string) {
   if (name.charCodeAt(0) === 0x23/* # */ && DIGITAL_ENTITY_TEST_RE.test(name)) {
@@ -103,7 +103,7 @@ function replaceEntityPattern (match: string, name: string) {
 
 /** Decodes Markdown backslash escapes. */
 function unescapeMd (str: string) {
-  if (str.indexOf('\\') < 0) { return str }
+  if (!str.includes('\\')) { return str }
   return str.replace(UNESCAPE_MD_RE, '$1')
 }
 
@@ -112,7 +112,7 @@ function unescapeMd (str: string) {
  * destinations, link titles, and fenced code info strings.
  */
 function unescapeAll (str: string) {
-  if (str.indexOf('\\') < 0 && str.indexOf('&') < 0) { return str }
+  if (!str.includes('\\') && !str.includes('&')) { return str }
 
   return str.replace(UNESCAPE_ALL_RE, function (match, escaped, entity) {
     if (escaped) { return escaped }
@@ -145,7 +145,7 @@ const REGEXP_ESCAPE_RE = /[.?*+^$[\]\\(){}|-]/g
 
 /** Escapes regular expression metacharacters in a string. */
 function escapeRE (str: string) {
-  return str.replace(REGEXP_ESCAPE_RE, '\\$&')
+  return str.replace(REGEXP_ESCAPE_RE, String.raw`\$&`)
 }
 
 /** Checks whether a character code is an ASCII space or tab. */

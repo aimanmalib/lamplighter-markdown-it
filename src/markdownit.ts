@@ -156,10 +156,10 @@ class MarkdownIt {
       // We don't encode unknown schemas, because it's likely that we encode
       // something we shouldn't (e.g. `skype:name` treated as `skype:host`)
       //
-      if (!parsed.protocol || RECODE_HOSTNAME_FOR.indexOf(parsed.protocol) >= 0) {
+      if (!parsed.protocol || RECODE_HOSTNAME_FOR.includes(parsed.protocol)) {
         try {
           parsed.hostname = punycode.toASCII(parsed.hostname)
-        } catch (er) { /**/ }
+        } catch (error_) { /**/ }
       }
     }
 
@@ -188,7 +188,7 @@ class MarkdownIt {
       if (!parsed.protocol || RECODE_HOSTNAME_FOR.indexOf(parsed.protocol) >= 0) {
         try {
           parsed.hostname = punycode.toUnicode(parsed.hostname)
-        } catch (er) { /**/ }
+        } catch (error_) { /**/ }
       }
     }
 
@@ -319,7 +319,7 @@ class MarkdownIt {
 
     result = result.concat(this.inline.ruler2.enable(list, true))
 
-    const missed = list.filter((name) => result.indexOf(name) < 0)
+    const missed = list.filter((name) => !result.includes(name))
 
     if (missed.length && !ignoreInvalid) {
       throw new Error(`MarkdownIt. Failed to enable unknown rule(s): ${missed}`)
@@ -343,7 +343,7 @@ class MarkdownIt {
 
     result = result.concat(this.inline.ruler2.disable(list, true))
 
-    const missed = list.filter((name) => result.indexOf(name) < 0)
+    const missed = list.filter((name) => !result.includes(name))
 
     if (missed.length && !ignoreInvalid) {
       throw new Error(`MarkdownIt. Failed to disable unknown rule(s): ${missed}`)

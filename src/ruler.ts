@@ -68,7 +68,7 @@ class Ruler<Args extends unknown[], Result> {
       this.__cache__![chain] = []
 
       this.__rules__.forEach(rule => {
-        if (rule.enabled && rule.alt.indexOf(chain) >= 0) {
+        if (rule.enabled && rule.alt.includes(chain)) {
           this.__cache__![chain].push(rule.fn)
         }
       })

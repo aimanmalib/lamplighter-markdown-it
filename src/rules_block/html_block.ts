@@ -17,8 +17,8 @@ const HTML_SEQUENCES: Array<[
   [/^<\?/, /\?>/, true],
   [/^<![A-Za-z]/, />/, true],
   [/^<!\[CDATA\[/, /\]\]>/, true],
-  [new RegExp(`^</?(${block_names.join('|')})(?=([ \\t]|/?>|$))`, 'i'), /^$/, true],
-  [new RegExp(`${HTML_OPEN_CLOSE_TAG_RE.source}[ \\t]*$`), /^$/, false]
+  [new RegExp(String.raw`^</?(${block_names.join('|')})(?=([ \t]|/?>|$))`, 'i'), /^$/, true],
+  [new RegExp(String.raw`${HTML_OPEN_CLOSE_TAG_RE.source}[ \t]*$`), /^$/, false]
 ]
 
 export default function html_block (state: StateBlock, startLine: number, endLine: number, silent: boolean): boolean {

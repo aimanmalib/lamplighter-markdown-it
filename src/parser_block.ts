@@ -48,8 +48,8 @@ class ParserBlock {
   State = StateBlock
 
   constructor () {
-    for (let i = 0; i < _rules.length; i++) {
-      this.ruler.push(_rules[i][0], _rules[i][1], { alt: (_rules[i][2] || []).slice() })
+    for (const [name, fn, alt] of _rules) {
+      this.ruler.push(name, fn, { alt: (alt || []).slice() })
     }
   }
 
@@ -77,8 +77,8 @@ class ParserBlock {
         const terminatorRules = this.ruler.getRules('paragraph')
         const oldParentType = state.parentType
         state.parentType = 'paragraph'
-        for (let i = 0; i < terminatorRules.length; i++) {
-          if (terminatorRules[i](state, line, endLine, true)) {
+        for (const rule of terminatorRules) {
+          if (rule(state, line, endLine, true)) {
             state.afterReference = false
             break
           }

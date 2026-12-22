@@ -63,9 +63,7 @@ function applyReplacements (str: string, replacements: Replacement[]) {
 
   replacements.sort((a, b) => a.pos - b.pos)
 
-  for (let i = 0; i < replacements.length; i++) {
-    const replacement = replacements[i]
-
+  for (const replacement of replacements) {
     result += str.slice(lastPos, replacement.pos) + replacement.ch
     lastPos = replacement.pos + 1
   }

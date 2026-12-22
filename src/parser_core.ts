@@ -39,8 +39,8 @@ class ParserCore {
   State = StateCore
 
   constructor () {
-    for (let i = 0; i < _rules.length; i++) {
-      this.ruler.push(_rules[i][0], _rules[i][1])
+    for (const [name, rule] of _rules) {
+      this.ruler.push(name, rule)
     }
   }
 

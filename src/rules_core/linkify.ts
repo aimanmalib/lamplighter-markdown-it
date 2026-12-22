@@ -72,26 +72,26 @@ export default function linkify (state: StateCore): void {
           links = links.slice(1)
         }
 
-        for (let ln = 0; ln < links.length; ln++) {
-          const url = links[ln].url
+        for (const link of links) {
+          const url = link.url
           const fullUrl = state.md.normalizeLink(url)
           if (!state.md.validateLink(fullUrl)) { continue }
 
-          let urlText = links[ln].text
+          let urlText = link.text
 
           // Linkifier might send raw hostnames like "example.com", where url
           // starts with domain name. So we prepend http:// in those cases,
           // and remove it afterwards.
           //
-          if (!links[ln].schema) {
+          if (!link.schema) {
             urlText = state.md.normalizeLinkText(`http://${urlText}`).replace(/^http:\/\//, '')
-          } else if (links[ln].schema === 'mailto:' && !/^mailto:/i.test(urlText)) {
+          } else if (link.schema === 'mailto:' && !/^mailto:/i.test(urlText)) {
             urlText = state.md.normalizeLinkText(`mailto:${urlText}`).replace(/^mailto:/, '')
           } else {
             urlText = state.md.normalizeLinkText(urlText)
           }
 
-          const pos = links[ln].index
+          const pos = link.index
 
           if (pos > lastPos) {
             const token = new state.Token('text', '', 0)
@@ -118,7 +118,7 @@ export default function linkify (state: StateCore): void {
           token_c.info = 'auto'
           nodes.push(token_c)
 
-          lastPos = links[ln].lastIndex
+          lastPos = link.lastIndex
         }
         if (lastPos < text.length) {
           const token = new state.Token('text', '', 0)

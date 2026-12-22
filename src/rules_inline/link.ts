@@ -7,7 +7,7 @@ export default function link (state: StateInline, silent: boolean): boolean {
   let code, label, res, ref
   let href = ''
   let title = ''
-  let start = state.pos
+  let start: number
   let parseReference = true
 
   if (state.src.charCodeAt(state.pos) !== 0x5B/* [ */) { return false }
@@ -36,7 +36,6 @@ export default function link (state: StateInline, silent: boolean): boolean {
 
     // [link](  <href>  "title"  )
     //          ^^^^^^ parsing link destination
-    start = pos
     res = state.md.helpers.parseLinkDestination(state.src, pos, state.posMax)
     if (res.ok) {
       href = state.md.normalizeLink(res.str)
@@ -83,7 +82,7 @@ export default function link (state: StateInline, silent: boolean): boolean {
     //
     // Link reference
     //
-    if (typeof state.env.references === 'undefined') { return false }
+    if (state.env.references === undefined) { return false }
 
     if (pos < max && state.src.charCodeAt(pos) === 0x5B/* [ */) {
       // Scan up to 999 Unicode code points plus the closing bracket.
