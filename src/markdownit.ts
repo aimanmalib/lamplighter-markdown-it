@@ -188,7 +188,7 @@ class MarkdownIt {
       if (!parsed.protocol || RECODE_HOSTNAME_FOR.indexOf(parsed.protocol) >= 0) {
         try {
           parsed.hostname = punycode.toUnicode(parsed.hostname)
-        } catch (er) { /**/ }
+        } catch (error_) { /**/ }
       }
     }
 
