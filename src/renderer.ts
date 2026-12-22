@@ -245,13 +245,9 @@ class Renderer {
         if (next < tokens.length) {
           const nextToken = tokens[next]
 
-          if (nextToken.type === 'inline' || nextToken.hidden) {
           // Block-level tag containing an inline tag.
-          //
-            needLf = false
-          } else if (nextToken.nesting === -1 && nextToken.tag === token.tag) {
           // Opening tag + closing tag of the same type. E.g. `<li></li>`.
-          //
+          if (nextToken.type === 'inline' || nextToken.hidden || (nextToken.nesting === -1 && nextToken.tag === token.tag)) {
             needLf = false
           }
         }
