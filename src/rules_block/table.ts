@@ -182,7 +182,7 @@ export default function table (state: StateBlock, startLine: number, endLine: nu
     if (state.sCount[nextLine] - state.blkIndent >= 4) { break }
     columns = escapedSplit(lineText)
     if (columns.length && columns[0] === '') columns.shift()
-    if (columns.length && columns[columns.length - 1] === '') columns.pop()
+    if (columns.length && columns.at(-1) === '') columns.pop()
 
     const missingCells = Math.max(0, columnCount - columns.length)
     if (missingCells > state.env.tableCellBudget) { break }
