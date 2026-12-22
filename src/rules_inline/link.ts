@@ -36,7 +36,6 @@ export default function link (state: StateInline, silent: boolean): boolean {
 
     // [link](  <href>  "title"  )
     //          ^^^^^^ parsing link destination
-    start = pos
     res = state.md.helpers.parseLinkDestination(state.src, pos, state.posMax)
     if (res.ok) {
       href = state.md.normalizeLink(res.str)
