@@ -117,7 +117,7 @@ export default function table (state: StateBlock, startLine: number, endLine: nu
   if (state.sCount[startLine] - state.blkIndent >= 4) { return false }
   columns = escapedSplit(lineText)
   if (columns.length && columns[0] === '') columns.shift()
-  if (columns.length && columns[columns.length - 1] === '') columns.pop()
+  if (columns.length && columns.at(-1) === '') columns.pop()
 
   // header row will define an amount of columns in the entire table,
   // and align row should be exactly the same (the rest of the rows can differ)
