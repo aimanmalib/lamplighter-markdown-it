@@ -74,7 +74,7 @@ export default function html_inline (state: StateInline, silent: boolean): boole
   if (ch === 0x21/* ! */ || ch === 0x3F/* ? */) {
     end = scanSpecial(state, pos)
   } else if (ch === 0x2F/* / */ || isLetter(ch)) {
-    const match = state.src.slice(pos).match(HTML_OPEN_CLOSE_TAG_RE)
+    const match = HTML_OPEN_CLOSE_TAG_RE.exec(state.src.slice(pos))
     end = match ? pos + match[0].length : -1
   } else {
     return false
