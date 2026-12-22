@@ -113,7 +113,7 @@ export default function table (state: StateBlock, startLine: number, endLine: nu
   }
 
   lineText = getLine(state, startLine).trim()
-  if (lineText.indexOf('|') === -1) { return false }
+  if (!lineText.includes('|')) { return false }
   if (state.sCount[startLine] - state.blkIndent >= 4) { return false }
   columns = escapedSplit(lineText)
   if (columns.length && columns[0] === '') columns.shift()
