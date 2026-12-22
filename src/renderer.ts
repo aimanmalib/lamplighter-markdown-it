@@ -62,7 +62,7 @@ default_rules.fence = function (
     highlighted = escapeHtml(token.content)
   }
 
-  if (highlighted.indexOf('<pre') === 0) {
+  if (highlighted.startsWith('<pre')) {
     return highlighted + '\n'
   }
 
