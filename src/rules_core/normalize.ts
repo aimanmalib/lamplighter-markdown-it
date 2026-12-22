@@ -13,7 +13,7 @@ export default function normalize (state: StateCore): void {
   if (str.includes('\r')) str = str.replace(UNNORMALIZED_NEWLINE_RE, '\n')
 
   // Replace NULL characters
-  if (str.includes('\0')) str = str.replace(NULL_RE, '\uFFFD')
+  if (str.includes('\0')) str = str.replaceAll(NULL_RE, '\uFFFD')
 
   state.src = str
 }
