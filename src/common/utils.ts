@@ -103,7 +103,7 @@ function replaceEntityPattern (match: string, name: string) {
 
 /** Decodes Markdown backslash escapes. */
 function unescapeMd (str: string) {
-  if (str.indexOf('\\') < 0) { return str }
+  if (!str.includes('\\')) { return str }
   return str.replace(UNESCAPE_MD_RE, '$1')
 }
 
