@@ -145,7 +145,7 @@ const REGEXP_ESCAPE_RE = /[.?*+^$[\]\\(){}|-]/g
 
 /** Escapes regular expression metacharacters in a string. */
 function escapeRE (str: string) {
-  return str.replace(REGEXP_ESCAPE_RE, '\\$&')
+  return str.replace(REGEXP_ESCAPE_RE, String.raw`\$&`)
 }
 
 /** Checks whether a character code is an ASCII space or tab. */
