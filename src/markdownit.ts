@@ -185,7 +185,7 @@ class MarkdownIt {
       // We don't encode unknown schemas, because it's likely that we encode
       // something we shouldn't (e.g. `skype:name` treated as `skype:host`)
       //
-      if (!parsed.protocol || RECODE_HOSTNAME_FOR.indexOf(parsed.protocol) >= 0) {
+      if (!parsed.protocol || RECODE_HOSTNAME_FOR.includes(parsed.protocol)) {
         try {
           parsed.hostname = punycode.toUnicode(parsed.hostname)
         } catch (er) { /**/ }
