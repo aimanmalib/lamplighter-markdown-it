@@ -18,7 +18,7 @@ export default function entity (state: StateInline, silent: boolean): boolean {
   const ch = state.src.charCodeAt(pos + 1)
 
   if (ch === 0x23 /* # */) {
-    const match = state.src.slice(pos).match(DIGITAL_RE)
+    const match = DIGITAL_RE.exec(state.src.slice(pos))
     if (match) {
       if (!silent) {
         const code = match[1][0].toLowerCase() === 'x' ? parseInt(match[1].slice(1), 16) : parseInt(match[1], 10)
