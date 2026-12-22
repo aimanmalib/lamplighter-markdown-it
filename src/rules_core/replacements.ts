@@ -62,7 +62,7 @@ function replace_rare (inlineTokens: Token[]) {
     if (token.type === 'text' && !inside_autolink) {
       if (RARE_RE.test(token.content)) {
         token.content = token.content
-          .replace(/\+-/g, '±')
+          .replaceAll('+-', '±')
           // .., ..., ....... -> …
           // but ?..... & !..... -> ?.. & !..
           .replace(/\.{2,}/g, '…').replace(/([?!])…/g, '$1..')
