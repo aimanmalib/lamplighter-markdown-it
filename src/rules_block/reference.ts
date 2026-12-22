@@ -225,7 +225,7 @@ export default function reference (state: StateBlock, startLine: number, _endLin
   /* istanbul ignore if */
   if (silent) { return true }
 
-  if (typeof state.env.references === 'undefined') {
+  if (state.env.references === undefined) {
     state.env.references = {}
   }
   if (typeof state.env.references[label] === 'undefined') {
