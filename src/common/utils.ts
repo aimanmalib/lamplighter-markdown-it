@@ -112,7 +112,7 @@ function unescapeMd (str: string) {
  * destinations, link titles, and fenced code info strings.
  */
 function unescapeAll (str: string) {
-  if (str.indexOf('\\') < 0 && str.indexOf('&') < 0) { return str }
+  if (!str.includes('\\') && !str.includes('&')) { return str }
 
   return str.replace(UNESCAPE_ALL_RE, function (match, escaped, entity) {
     if (escaped) { return escaped }
