@@ -330,7 +330,7 @@ class Renderer {
 
       if (type === 'inline') {
         result += this.renderInline(tokens[i].children!, options, env)
-      } else if (typeof rules[type] !== 'undefined') {
+      } else if (rules[type] !== undefined) {
         result += rules[type](tokens, i, options, env, this)
       } else {
         result += this.renderToken(tokens, i, options)
