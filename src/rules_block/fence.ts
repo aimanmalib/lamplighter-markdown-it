@@ -31,7 +31,7 @@ export default function fence (state: StateBlock, startLine: number, endLine: nu
   const params = state.src.slice(pos, max)
 
   if (marker === 0x60 /* ` */) {
-    if (params.indexOf(String.fromCharCode(marker)) >= 0) {
+    if (params.includes(String.fromCharCode(marker))) {
       return false
     }
   }
