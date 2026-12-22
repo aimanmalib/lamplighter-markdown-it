@@ -79,8 +79,8 @@ class ParserInline {
       this.ruler.push(name, rule)
     }
 
-    for (let i = 0; i < _rules2.length; i++) {
-      this.ruler2.push(_rules2[i][0], _rules2[i][1])
+    for (const [name, rule] of _rules2) {
+      this.ruler2.push(name, rule)
     }
   }
 
