@@ -159,7 +159,7 @@ class MarkdownIt {
       if (!parsed.protocol || RECODE_HOSTNAME_FOR.includes(parsed.protocol)) {
         try {
           parsed.hostname = punycode.toASCII(parsed.hostname)
-        } catch (er) { /**/ }
+        } catch (error_) { /**/ }
       }
     }
 
