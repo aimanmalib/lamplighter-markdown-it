@@ -79,6 +79,10 @@ On 23 December 2026 all 194 checks in these files passed on the original source 
 - **The speed tests can fail on a busy machine.** They have a time limit and also fail now and then on unchanged code. The crew runs a red suite again on the same commit and writes that down.
 - **This copy does not follow upstream.** It stays at version 15.2.0 and gets no later fixes. Do not install it in a product.
 
+## Other tools used
+
+[Tirion](https://github.com/tirioncode/tirion) wrote the pin tests and the fixes; its session numbers are in the commit messages. The crew's agents run on [Omega](https://github.com/future-agi/omega), and SonarQube finds the issues and checks each fix. Claude Code wrote the task briefs that Tirion followed to build the crew, and this top part of the README.
+
 ## Licence
 
 markdown-it is by Vitaly Puzrin and Alex Kocharin, under the [MIT licence](LICENSE). The crew's changes in this mirror are under the same licence.
