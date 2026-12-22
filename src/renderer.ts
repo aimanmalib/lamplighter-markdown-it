@@ -273,7 +273,7 @@ class Renderer {
     for (let i = 0, len = tokens.length; i < len; i++) {
       const type = tokens[i].type
 
-      if (typeof rules[type] !== 'undefined') {
+      if (rules[type] !== undefined) {
         result += rules[type](tokens, i, options, env, this)
       } else {
         result += this.renderToken(tokens, i, options)
