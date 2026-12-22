@@ -128,8 +128,8 @@
       "src/presets/zero.ts": 19,
       "src/rules_block/reference.ts": 22,
       "src/rules_inline/autolink.ts": 26,
-      "src/rules_inline/image.ts": 63,
-      "src/rules_inline/link.ts": 63
+      "src/rules_inline/image.ts": 62,
+      "src/rules_inline/link.ts": 62
     }
   },
   "versi": 1
