@@ -20,6 +20,8 @@ Lamplighter takes small SonarQube issues, one at a time. For each issue it first
 
 The night is called `night-1`. It ran from 19:01 on 22 December 2026 to 01:03 on 23 December (UTC+8), and nobody touched it. The crew was killed three times on purpose and carried on each time without repeating finished work.
 
+The 38 fixes are in the [merged pull requests](https://github.com/aimanmalib/lamplighter-markdown-it/pulls?q=is%3Apr+is%3Amerged), and the [recorded night](https://github.com/aimanmalib/lamplighter/tree/main/runs/2026-12-22-night-1) has the journal, the run log and the online check.
+
 | `night-1` | Count |
 | --- | --- |
 | Issues picked up | 43 |
