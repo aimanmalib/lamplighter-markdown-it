@@ -228,7 +228,7 @@ export default function reference (state: StateBlock, startLine: number, _endLin
   if (typeof state.env.references === 'undefined') {
     state.env.references = {}
   }
-  if (typeof state.env.references[label] === 'undefined') {
+  if (state.env.references[label] === undefined) {
     state.env.references[label] = { title, href }
   }
 
